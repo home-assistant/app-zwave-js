@@ -2,7 +2,7 @@
 ARG BUILD_FROM=ghcr.io/home-assistant/base:3.23-2026.11.1@sha256:b9916671d3df931e47f2f90a219520e091b364c3a05a6d54dc5c9e1545bccf0b
 FROM ${BUILD_FROM}
 
-ARG ZWAVEJS_UI_VERSION=11.27.3
+ARG ZWAVEJS_UI_VERSION=11.28.0
 
 # Environment configuration
 ENV \
