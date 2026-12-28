@@ -5,16 +5,16 @@
 # Send zwave_js discovery information to Home Assistant
 # ==============================================================================
 readonly SERVER_PORT=3000
-readonly SERVER_WAIT_SECONDS=300
 declare ha_config
 
 # Wait for the Z-Wave JS server because Home Assistant connects as soon as it
-# receives the discovery
-bashio::net.wait_for "${SERVER_PORT}" localhost "${SERVER_WAIT_SECONDS}"
-if ! (echo > "/dev/tcp/localhost/${SERVER_PORT}") > /dev/null 2>&1; then
-    bashio::log.warning \
-        "Z-Wave JS is not accepting connections yet, sending discovery anyway."
-fi
+# receives the discovery. The wait must not time out, because Supervisor
+# forwards only the first message after an app start
+until (echo > "/dev/tcp/localhost/${SERVER_PORT}") > /dev/null 2>&1; do
+    # Stop when Z-Wave JS UI has exited. It runs in the parent process
+    kill -0 "${PPID}" 2> /dev/null || exit 0
+    sleep 0.5
+done
 
 # Prepare discovery payload
 ha_config=$(\
