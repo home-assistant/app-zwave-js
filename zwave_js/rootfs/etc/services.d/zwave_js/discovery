@@ -15,8 +15,8 @@ ha_config=$(\
 )
 
 # Wait for the Z-Wave JS server because Home Assistant connects as soon as it
-# receives the discovery. The wait must not time out, because Supervisor drops
-# a repeated message once Home Assistant has received it
+# receives the discovery. The loop must run until the port is open because
+# Supervisor forwards the message to Home Assistant only once per app start
 until (echo > "/dev/tcp/localhost/${SERVER_PORT}") > /dev/null 2>&1; do
     # Stop when Z-Wave JS UI has exited. It runs in the parent process
     kill -0 "${PPID}" 2> /dev/null || exit 0
