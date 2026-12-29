@@ -68,3 +68,4 @@ schema:
   safe_mode: bool?
 startup: services
 timeout: 30
+supervisor_api_tcp: false
