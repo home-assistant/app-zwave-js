@@ -2,100 +2,99 @@
 configuration:
   device:
     name: Uređaj
-    description: Uređaj Z-Wave kontrolera.
+    description: Uređaj koji služi kao Z-Wave kontroler.
   socket:
     name: Soket
     description: >-
-      Umesto korišćenja fizičkog uređaja, možete se povezati sa Z-Wave
-      adapterom putem soketa.
+      Umesto fizičkog uređaja, možete da se povežete sa Z-Wave adapterom preko
+      soketa.
   log_level:
     name: Nivo evidencije
-    description: Ova opcija podešava nivo beleženja događaja za Z-Wave JS.
+    description: Ova opcija podešava nivo evidencije za Z-Wave JS.
   log_to_file:
-    name: Čuvanje evidencije u datoteci?
+    name: Upisivati evidenciju u datoteku?
     description: >-
-      Kada je ova opcija uključena, zapisi će se čuvati u fascikli
-      `/addon_configs/core_zwave_js` sa ekstenzijom `.log`.
+      Kada je ova opcija omogućena, evidencija se upisuje u fasciklu
+      `/addon_configs/core_zwave_js`, u datoteke sa oznakom tipa `.log`.
   log_max_files:
-    name: Maksimalan broj datoteka evidencije
+    name: Maksimalan broj sačuvanih datoteka evidencije
     description: >-
-      Kada je opcija `log_to_file` uključena, Z-Wave JS kreira novu datoteku
-      evidencije za svaki dan. Ova opcija vam omogućava da odredite maksimalan
-      broj datoteka koje Z-Wave JS čuva.
+      Kada je opcija `log_to_file` uključena, Z-Wave JS pravi po jednu datoteku
+      evidencije za svaki dan. Ova opcija određuje najveći broj datoteka koje
+      će Z-Wave JS čuvati.
   network_key:
     name: Mrežni ključ
     description: >-
-      U prethodnim verzijama aplikacije ovo je bio jedini potreban ključ.
-      Uvođenjem S2 bezbednosnog uključivanja u zwave-js, ova opcija je
-      zastarela.
+      U ranijim verzijama aplikacije ovo je bio jedini potreban ključ. Ova
+      opcija je zastarela od kada je u zwave-js uvedeno dodavanje uređaja sa S2
+      bezbednošću.
   rf_region:
     name: Radio-frekvencijski region
     description: Radio-frekvencijski region koji kontroler treba da koristi.
   s0_legacy_key:
-    name: Zastareli S0 ključ
+    name: S0 Legacy ključ
     description: >-
       Z-Wave uređaji sa S0 bezbednošću zahtevaju mrežni ključ pre dodavanja u
       mrežu.
   s2_access_control_key:
-    name: S2 ključ za kontrolu pristupa
+    name: S2 Access Control ključ
     description: >-
-      Ovaj ključ je neophodan za dodavanje uređaja sa S2 Access Control
-      bezbednosnom klasom.
+      Neophodan je za dodavanje uređaja sa bezbednosnom klasom
+      S2 Access Control.
   s2_authenticated_key:
-    name: S2 autentifikovani ključ
+    name: S2 Authenticated ključ
     description: >-
-      Ovaj ključ je neophodan za dodavanje uređaja sa S2 Authenticated
-      bezbednosnom klasom.
+      Neophodan je za dodavanje uređaja sa bezbednosnom klasom
+      S2 Authenticated.
   s2_unauthenticated_key:
-    name: S2 neautentifikovani ključ
+    name: S2 Unauthenticated ključ
     description: >-
-      Ovaj ključ je neophodan za dodavanje uređaja sa S2 Unauthenticated
-      bezbednosnom klasom.
+      Neophodan je za dodavanje uređaja sa bezbednosnom klasom
+      S2 Unauthenticated.
   lr_s2_access_control_key:
-    name: Z-Wave Long Range S2 ključ za kontrolu pristupa
+    name: Z-Wave Long Range S2 Access Control ključ
     description: >-
-      Ovaj ključ je neophodan za dodavanje uređaja koji koriste Z-Wave Long
-      Range sa S2 Access Control bezbednosnom klasom.
+      Neophodan je za dodavanje uređaja koji koriste Z-Wave Long Range sa
+      bezbednosnom klasom S2 Access Control.
   lr_s2_authenticated_key:
-    name: Z-Wave Long Range S2 autentifikovani ključ
+    name: Z-Wave Long Range S2 Authenticated ključ
     description: >-
-      Ovaj ključ je neophodan za dodavanje uređaja koji koriste Z-Wave Long
-      Range sa S2 Authenticated bezbednosnom klasom.
+      Neophodan je za dodavanje uređaja koji koriste Z-Wave Long Range sa
+      bezbednosnom klasom S2 Authenticated.
   soft_reset:
-    name: Soft resetovanje kontrolera serije 500
+    name: Softversko resetovanje kontrolera serije 500
     description: >-
-      Ovo podešavanje određuje kako aplikacija rukuje mekim resetovanjem za
-      kontrolere serije 500. Podrazumevana opcija, Automatski, nalaže aplikaciji
-      da sama prepozna da li ovu funkciju treba uključiti. Podrazumevana vrednost
-      odgovara većini korisnika, pa je menjajte samo ako znate šta radite i/ili
-      ako vam je to zatraženo.
+      Ovo podešavanje određuje kako aplikacija postupa sa softverskim
+      resetovanjem kontrolera serije 500. Uz podrazumevano podešavanje,
+      „Automatski”, aplikacija sama otkriva da li ovo treba omogućiti.
+      Podrazumevano podešavanje odgovara većini korisnika, pa ga menjajte samo
+      ako znate šta radite i/ili ako se to od vas zatraži.
   disable_controller_recovery:
     name: Onemogući automatski oporavak kontrolera
     description: >-
-      Ovo podešavanje isključuje automatski proces oporavka u Z-Wave JS-u kada
-      kontroler prestane da reaguje i umesto toga prepušta kontroleru da se sam
-      oporavi, ukoliko je za to sposoban. Dok kontroler ne reaguje, komande će
-      početi da otkazuju, a čvorovi mogu nasumično biti označeni kao nedostupni.
-      Ako kontroler ne uspe sam da se oporavi, moraćete ponovo da pokrenete
-      aplikaciju. U većini slučajeva korisnicima ova opcija nikada neće biti
-      potrebna, pa je menjajte samo ako znate šta radite i/ili ako vam je to
-      zatraženo.
+      Ovo podešavanje onemogućava automatski oporavak koji Z-Wave JS pokreće
+      kada kontroler ne reaguje, i umesto toga prepušta kontroleru da se sam
+      oporavi, ako to može. Dok kontroler ne reaguje, komande neće uspevati, a
+      čvorovi mogu nasumično biti označeni kao mrtvi. Ako kontroler ne može sam
+      da se oporavi, moraćete ponovo da pokrenete aplikaciju da biste pokušali
+      oporavak. Većini korisnika ova mogućnost nikada neće biti potrebna, pa ovo
+      podešavanje menjajte samo ako znate šta radite i/ili ako se to od vas
+      zatraži.
   disable_watchdog:
     name: Onemogući Z-Wave JS (hardverski) watchdog
     description: >-
-      Ovo podešavanje sprečava Z-Wave JS da uključi hardverski watchdog na
-      kontrolerima koji ga podržavaju. U većini slučajeva korisnicima ova
-      opcija nikada neće biti potrebna, pa je menjajte samo ako znate šta
-      radite i/ili ako vam je to zatraženo.
+      Ovo podešavanje sprečava da Z-Wave JS omogući hardverski watchdog (nadzor
+      rada) na kontrolerima koji ga podržavaju. Većini korisnika ova mogućnost
+      nikada neće biti potrebna, pa ovo podešavanje menjajte samo ako znate šta
+      radite i/ili ako se to od vas zatraži.
   safe_mode:
     name: Omogući bezbedni režim
     description: >-
-      Ovo podešavanje prebacuje vašu mrežu u bezbedni režim, što može značajno
-      smanjiti performanse vaše mreže, ali takođe može pomoći da se mreža
-      pokrene i proradi kako biste mogli da rešite probleme, preuzmete
-      evidenciju (logove) itd. U većini slučajeva korisnicima ova opcija nikada
-      neće biti potrebna, pa je menjajte samo ako znate šta radite i/ili ako
-      vam je to zatraženo.
+      Ovo podešavanje prebacuje mrežu u bezbedni režim, što može znatno da
+      umanji njene performanse, ali i da pomogne da mreža proradi kako biste
+      mogli da otklonite probleme, preuzmete evidenciju itd. Većini korisnika
+      ova mogućnost nikada neće biti potrebna, pa ovo podešavanje menjajte samo
+      ako znate šta radite i/ili ako se to od vas zatraži.
 network:
-  3000/tcp: Z-Wave JS WebSocket komunikacioni port
-  8091/tcp: Z-Wave JS UI veb port
+  3000/tcp: Port za Z-Wave JS WebSocket komunikaciju
+  8091/tcp: Port za Z-Wave JS veb-interfejs
